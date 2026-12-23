@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      DATABASE_URL: postgresql://bank:bank@db:5432/bank
+      TEST_MODE: "1" # lets tests create their own customers
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17
+    ports: ["127.0.0.1:5433:5432"]
+    environment:
+      POSTGRES_USER: bank
+      POSTGRES_PASSWORD: bank
+      POSTGRES_DB: bank
+    healthcheck:
+      test: pg_isready -U bank -h 127.0.0.1
+      interval: 2s
+      retries: 30

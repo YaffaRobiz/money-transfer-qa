@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Accounts{% endblock %}
+{% block content %}
+<h1>Accounts</h1>
+<table>
+  <thead><tr><th>Account</th><th>Number</th><th class="amount">Balance</th></tr></thead>
+  <tbody>
+    {% for account in accounts %}
+    <tr>
+      <td><a href="/accounts/{{ account.number }}">{{ account.name }}</a></td>
+      <td>{{ account.number }}</td>
+      <td class="amount">{{ account.balance_cents | euros }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p><a class="button" href="/transfer">New transfer</a></p>
+{% endblock %}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · Money Transfer</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Money Transfer</a>
+    {% if user %}
+    <nav aria-label="Main">
+      <a href="/">Accounts</a>
+      <a href="/transfer">New transfer</a>
+    </nav>
+    <form method="post" action="/logout">
+      <span>{{ user.name }}</span>
+      <button class="quiet">Log out</button>
+    </form>
+    {% endif %}
+  </header>
+  <main>
+    {% if error %}<p class="notice bad" role="alert">{{ error }}</p>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
