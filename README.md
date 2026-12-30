@@ -1,8 +1,13 @@
 # Money Transfer: a test automation project
 
-A small money-transfer web app, and automated tests that check it through the API, the database and the browser. The app exists only to be tested. No real money or bank data is involved.
+A small money-transfer web app, and automated tests that check it. The app exists only to be tested. No real money or bank data is involved.
 
-**Who built what:** the app and the first example test were built with Claude, an AI assistant. The test plan and the other tests are Yaffa Robinov's work.
+**Status: in progress.**
+
+- **Done:** API tests for a normal transfer, sending the full balance, not having enough money, and amounts that are zero, negative or have too many decimals. They run on GitHub after every push.
+- **Next:** API tests for the other rules, a written test plan, database checks and browser tests.
+
+**Who built what:** the app and the first example test were built with Claude, an AI assistant. The other tests are written by Yaffa Robinov.
 
 ## Run it
 
